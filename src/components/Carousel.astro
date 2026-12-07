@@ -1,0 +1,49 @@
+---
+import { asset } from '../lib/site.js';
+const { slides = [] } = Astro.props;
+---
+<section aria-label="Gallery">
+  <div class="cards" data-carousel>
+    {slides.map((s, i) => (
+      <button class:list={['card', { on: i === 0 }]} type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.title}>
+        <img src={asset(s.image)} alt="" style={`object-position:${s.focus || 'center'}`} loading={i === 0 ? 'eager' : 'lazy'} />
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <span class="label"><strong>{s.title}</strong>{s.caption && <span>{s.caption}</span>}</span>
+      </button>
+    ))}
+  </div>
+  <p class="hint">Click a photo to open it.</p>
+</section>
+
+<script>
+  // Opens the clicked card. On load, briefly "peeks" at the next two cards and
+  // returns to the first, so visitors see the cards expand. Any click stops the peek.
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll('.card'));
+    if (!cards.length) return;
+    let timers = [];
+    const open = (i) => cards.forEach((c, j) => {
+      c.classList.toggle('on', j === i);
+      c.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    });
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    cards.forEach((c, i) => c.addEventListener('click', () => { stop(); open(i); }));
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || cards.length < 3) return;
+    const start = () => {
+      timers.push(setTimeout(() => open(1), 1400));
+      timers.push(setTimeout(() => open(2), 2600));
+      timers.push(setTimeout(() => open(0), 4000));
+    };
+    // Start the peek only once the carousel is on screen.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+      }, { threshold: 0.4 });
+      io.observe(root);
+    } else {
+      start();
+    }
+  });
+</script>

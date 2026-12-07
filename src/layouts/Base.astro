@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import settings from '../content/settings.json';
+import { asset, link } from '../lib/site.js';
+
+const { title, description, current = 'home' } = Astro.props;
+const pageTitle = title ? `${title} · ${settings.show_name}` : `${settings.show_name} · ${settings.dates}`;
+const desc = description || `Ten of the world's finest mineral dealers in the ten cottages of historic Hinchcliffe Court, Tucson. ${settings.dates}.`;
+const home = link('/');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={new URL(asset('/images/specimen-gold.jpg'), Astro.site).href} />
+  <link rel="icon" type="image/png" href={asset('/images/logo-mark.png')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href={home}>
+        <img src={asset('/images/logo-mark.png')} alt="" width="34" height="52" />
+        <span>{settings.venue_name}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href={home} aria-current={current === 'home' ? 'page' : undefined}>Home</a>
+        <a href={home + '#about'}>About the Show</a>
+        <a href={home + '#history'}>History</a>
+        <a href={home + '#exhibitors'} aria-current={current === 'dealer' ? 'page' : undefined}>Exhibitors</a>
+      </nav>
+    </header>
+  </div>
+
+  <slot />
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <img src={asset('/images/logo-full.png')} alt={`${settings.venue_name}, ${settings.address_line1}, ${settings.address_line2}`} />
+      <div><strong>Visit</strong><br />{settings.address_line1}<br />{settings.address_line2}<br />{settings.dates}</div>
+      {(settings.email || settings.phone) && (
+        <div>
+          <strong>Contact</strong><br />
+          {settings.email && <><a href={`mailto:${settings.email}`}>{settings.email}</a><br /></>}
+          {settings.phone && <a href={`tel:${settings.phone}`}>{settings.phone}</a>}
+        </div>
+      )}
+      {settings.image_credits && <div class="credits">{settings.image_credits}</div>}
+    </footer>
+  </div>
+</body>
+</html>

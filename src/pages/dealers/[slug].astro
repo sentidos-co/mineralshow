@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteMap from '../../components/SiteMap.astro';
+import settings from '../../content/settings.json';
+import { asset, link, getDealers, BUNGALOWS } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  const dealers = getDealers();
+  return dealers.map((d) => ({ params: { slug: d.slug }, props: { dealer: d, dealers } }));
+}
+
+const { dealer: d, dealers } = Astro.props;
+const sqft = BUNGALOWS[d.bungalow]?.sqft;
+const notes = [
+  ['Sourcing', d.sourcing],
+  ['Specialties', d.specialties],
+  ['Preparation', d.preparation],
+].filter(([, v]) => v);
+const ig = d.instagram ? d.instagram.replace(/^@/, '') : '';
+const contact = [
+  d.website && ['Website', d.website.replace(/^https?:\/\//, ''), d.website.startsWith('http') ? d.website : 'https://' + d.website],
+  d.phone && ['Phone', d.phone, 'tel:' + d.phone],
+  d.email && ['Email', d.email, 'mailto:' + d.email],
+  ig && ['Instagram', '@' + ig, 'https://instagram.com/' + ig],
+  d.facebook && ['Facebook', 'Facebook page', d.facebook.startsWith('http') ? d.facebook : 'https://facebook.com/' + d.facebook],
+].filter(Boolean);
+---
+<Base title={d.name} description={d.tagline || `${d.name}, Bungalow ${d.bungalow} at the ${settings.show_name}.`} current="dealer">
+  <div class="wrap narrow">
+    <section class="dealer-hero">
+      <a href={link('/#exhibitors')} class="caption" style="font-size: 14px">← All exhibitors</a>
+      <p class="eyebrow">Bungalow {d.bungalow}{sqft && ` · ${sqft} sq ft`}</p>
+      <h1>{d.name}</h1>
+      {d.tagline && <p class="caption" style="font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 640px; margin: 0">{d.tagline}</p>}
+    </section>
+
+    <figure class="feature" style="margin-bottom: 80px">
+      {d.featured_image
+        ? <img src={asset(d.featured_image)} alt={d.featured_caption || `Featured specimen from ${d.name}`} />
+        : <div class="placeholder">Featured specimen coming soon</div>}
+      {d.featured_caption && <figcaption class="caption">{d.featured_caption}</figcaption>}
+    </figure>
+
+    {notes.length > 0 && (
+      <section class="notes grid-3" style="gap: 40px; padding-bottom: 80px">
+        {notes.map(([h, t]) => <div class="stack"><h2>{h}</h2><p>{t}</p></div>)}
+      </section>
+    )}
+
+    {(d.second_image || d.team_image) && (
+      <section class="grid-2" style="gap: 28px; padding-bottom: 80px">
+        {d.second_image && <figure><img class="photo" src={asset(d.second_image)} alt={d.second_caption || ''} loading="lazy" />{d.second_caption && <figcaption class="caption">{d.second_caption}</figcaption>}</figure>}
+        {d.team_image && <figure><img class="photo" src={asset(d.team_image)} alt={d.team_caption || ''} loading="lazy" />{d.team_caption && <figcaption class="caption">{d.team_caption}</figcaption>}</figure>}
+      </section>
+    )}
+
+    <section class="block grid-2" style="gap: 48px">
+      <div class="stack" style="gap: 16px">
+        <h2 style="font-size: 38px">How to find us</h2>
+        <p class="caption" style="font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0">Bungalow {d.bungalow}, {settings.venue_name}, {settings.address_line1}, {settings.address_line2}.</p>
+        <SiteMap active={d.bungalow} dealers={dealers} />
+      </div>
+      {contact.length > 0 && (
+        <div class="stack" style="gap: 16px">
+          <h2 style="font-size: 38px">Contact</h2>
+          <dl class="contact">
+            {contact.map(([k, label, href]) => <><dt>{k}</dt><dd><a href={href}>{label}</a></dd></>)}
+          </dl>
+        </div>
+      )}
+    </section>
+
+    <section class="block stack" style="gap: 24px">
+      <h2 style="font-size: 30px">All exhibitors</h2>
+      <ul class="dir">
+        {dealers.map((x) => <li><a href={link(`/dealers/${x.slug}/`)} aria-current={x.slug === d.slug ? 'page' : undefined}><span class="n">{x.bungalow}</span>{x.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

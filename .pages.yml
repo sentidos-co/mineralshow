@@ -1,0 +1,155 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Defines the edit forms the organizer sees. Each save is a commit to this repo,
+# and the GitHub Pages workflow rebuilds the site a minute or two later.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: dealers
+    label: Dealers
+    type: collection
+    path: src/content/dealers
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [bungalow, name, specialty, published]
+      primary: name
+    fields:
+      - name: name
+        label: Dealer name
+        type: string
+        required: true
+      - name: bungalow
+        label: Bungalow
+        description: Which cottage this dealer is in (1–10). Each bungalow should have exactly one dealer.
+        type: select
+        required: true
+        options:
+          values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      - name: published
+        label: Show on the website
+        type: boolean
+        default: true
+      - name: specialty
+        label: Specialty (short)
+        description: A few words shown in the dealer list, e.g. "Fine Chinese minerals".
+        type: string
+      - name: tagline
+        label: Tagline
+        description: One sentence under the dealer's name.
+        type: text
+      - name: featured_image
+        label: Featured specimen photo
+        description: Wide photo, landscape. At least 1600px wide looks best.
+        type: image
+      - name: featured_caption
+        label: Featured photo caption
+        description: 'For example: Rhodochrosite — Sweet Home Mine, Colorado · Photo by Jane Doe'
+        type: string
+      - name: sourcing
+        label: Sourcing
+        type: text
+      - name: specialties
+        label: Specialties
+        type: text
+      - name: preparation
+        label: Preparation
+        type: text
+      - name: second_image
+        label: Second photo
+        type: image
+      - name: second_caption
+        label: Second photo caption
+        type: string
+      - name: team_image
+        label: Showroom or team photo
+        type: image
+      - name: team_caption
+        label: Showroom or team photo caption
+        type: string
+      - name: website
+        label: Website
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: instagram
+        label: Instagram handle
+        description: Without the @, e.g. mineralgarden
+        type: string
+      - name: facebook
+        label: Facebook page link
+        type: string
+
+  - name: settings
+    label: Show details
+    type: file
+    path: src/content/settings.json
+    fields:
+      - { name: show_name, label: Show name, type: string, required: true }
+      - { name: dates, label: Dates, type: string, required: true }
+      - { name: hours, label: Hours, type: string }
+      - { name: admission, label: Admission, type: string }
+      - { name: venue_name, label: Venue name, type: string }
+      - { name: address_line1, label: Address line 1, type: string }
+      - { name: address_line2, label: Address line 2, type: string }
+      - { name: map_link, label: Map link, type: string }
+      - { name: email, label: Contact email, type: string }
+      - { name: phone, label: Contact phone, type: string }
+      - { name: image_credits, label: Image credits (footer), type: text }
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home.json
+    fields:
+      - { name: eyebrow, label: Line above the title, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - name: slides
+        label: Carousel photos
+        description: The expanding photo cards near the top. Five works best; the first one opens by default.
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: caption, label: Caption, type: string }
+          - name: focus
+            label: Photo focus
+            description: Which part of the photo stays visible when cropped.
+            type: select
+            default: center
+            options:
+              values: [center, top, bottom, "center 40%", left, right]
+      - { name: quote, label: Quote, type: text }
+      - { name: quote_source, label: Quote source, type: string }
+      - { name: about_heading, label: About heading, type: string }
+      - { name: about_text, label: About text, description: Leave a blank line between paragraphs., type: text }
+      - { name: in_the_garden, label: In the garden (fact box), type: string }
+      - name: about_photos
+        label: About photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: caption, label: Caption, type: string }
+          - { name: alt, label: Description for screen readers, type: string }
+      - { name: history_heading, label: History heading, type: string }
+      - { name: history_text, label: History text, description: Leave a blank line between paragraphs., type: text }
+      - { name: history_image, label: History photo, type: image }
+      - { name: history_image_caption, label: History photo caption, type: string }
+      - { name: history_clipping, label: Small historic image, type: image }
+      - { name: history_clipping_caption, label: Small historic image caption, type: string }
+      - name: timeline
+        label: Timeline
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: string, required: true }
+          - { name: text, label: What happened, type: text, required: true }
+      - { name: exhibitors_heading, label: Exhibitors heading, type: string }

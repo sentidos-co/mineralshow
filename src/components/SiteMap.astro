@@ -1,0 +1,31 @@
+---
+import { BUNGALOWS, link } from '../lib/site.js';
+
+// active: the bungalow number to highlight (0 = none)
+// dealers: list of dealers so each square links to the right page
+const { active = 0, dealers = [] } = Astro.props;
+const bySlug = Object.fromEntries(dealers.map((d) => [Number(d.bungalow), d]));
+const boxes = Object.entries(BUNGALOWS).map(([n, b]) => {
+  const num = Number(n);
+  const d = bySlug[num];
+  return {
+    num,
+    ...b,
+    href: d ? link(`/dealers/${d.slug}/`) : undefined,
+    label: d && d.name ? `Bungalow ${num}: ${d.name}` : `Bungalow ${num}`,
+  };
+});
+---
+<div class="map" role="group" aria-label="Map of the ten bungalows around the central garden">
+  <div class="garden" aria-hidden="true">Central garden</div>
+  {boxes.map((b) => (
+    <a
+      href={b.href}
+      class:list={[{ big: b.num === 6, on: b.num === Number(active) }]}
+      style={`left:${b.x}%;top:${b.y}%`}
+      aria-label={b.label}
+      aria-current={b.num === Number(active) ? 'page' : undefined}
+    >{b.num}</a>
+  ))}
+  <span class="note">Not to scale</span>
+</div>

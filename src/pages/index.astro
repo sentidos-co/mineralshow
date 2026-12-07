@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
+import SiteMap from '../components/SiteMap.astro';
+import settings from '../content/settings.json';
+import home from '../content/home.json';
+import { asset, link, getDealers, BUNGALOWS } from '../lib/site.js';
+
+const dealers = getDealers();
+const paras = (t) => (t || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+<Base current="home">
+  <div class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">{home.eyebrow}</p>
+        <h1>{settings.show_name}</h1>
+        <p class="lede">{home.intro}</p>
+      </div>
+      <div class="buttons">
+        <a class="btn primary" href="#exhibitors">Meet the dealers</a>
+        <a class="btn" href="#about">Plan your visit</a>
+      </div>
+    </section>
+
+    <div style="padding-bottom: 88px"><Carousel slides={home.slides} /></div>
+
+    {home.quote && (
+      <section class="quote" aria-label="What dealers say">
+        <blockquote>“{home.quote}”</blockquote>
+        {home.quote_source && <cite>{home.quote_source}</cite>}
+      </section>
+    )}
+
+    <section class="block stack" id="about" style="gap: 48px">
+      <div class="grid-2">
+        <div class="stack">
+          <p class="eyebrow">About the Show</p>
+          <h2>{home.about_heading}</h2>
+          <div class="prose">{paras(home.about_text).map((p) => <p>{p}</p>)}</div>
+        </div>
+        <dl class="facts">
+          <div><dt>Dates</dt><dd>{settings.dates}</dd></div>
+          <div><dt>Hours</dt><dd>{settings.hours}</dd></div>
+          <div><dt>Venue</dt><dd>{settings.venue_name}<br />{settings.address_line1}<br />{settings.address_line2}</dd></div>
+          <div><dt>Admission</dt><dd>{settings.admission}</dd></div>
+          {home.in_the_garden && <div><dt>In the garden</dt><dd>{home.in_the_garden}</dd></div>}
+          <div><dt>Directions</dt><dd><a href={settings.map_link}>Open in Maps →</a></dd></div>
+        </dl>
+      </div>
+      {home.about_photos?.length > 0 && (
+        <div class="grid-3">
+          {home.about_photos.map((p) => (
+            <figure>
+              <img class="photo" src={asset(p.image)} alt={p.alt || ''} loading="lazy" />
+              {p.caption && <figcaption class="caption">{p.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section class="block stack" id="history" style="gap: 48px">
+      <div class="grid-2" style="align-items: start">
+        {home.history_image && (
+          <figure>
+            <img src={asset(home.history_image)} alt="Historic view of Hinchcliffe Court" style="border-radius: 12px" loading="lazy" />
+            {home.history_image_caption && <figcaption class="caption">{home.history_image_caption}</figcaption>}
+          </figure>
+        )}
+        <div class="stack">
+          <p class="eyebrow">History</p>
+          <h2>{home.history_heading}</h2>
+          <div class="prose">{paras(home.history_text).map((p) => <p>{p}</p>)}</div>
+          {home.history_clipping && (
+            <figure class="clip">
+              <img src={asset(home.history_clipping)} alt="Historic magazine clipping about Hinchcliffe Court" loading="lazy" />
+              {home.history_clipping_caption && <figcaption class="caption">{home.history_clipping_caption}</figcaption>}
+            </figure>
+          )}
+        </div>
+      </div>
+      {home.timeline?.length > 0 && (
+        <ol class="timeline grid-4">
+          {home.timeline.map((t) => <li><span class="year">{t.year}</span><span class="text">{t.text}</span></li>)}
+        </ol>
+      )}
+    </section>
+
+    <section class="block stack" id="exhibitors" style="gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+        <div class="stack" style="gap: 16px">
+          <p class="eyebrow">Exhibitors</p>
+          <h2>{home.exhibitors_heading}</h2>
+        </div>
+        <p class="caption" style="font-size: 15px; margin: 0">Pick a bungalow on the map or in the list.</p>
+      </div>
+      <div class="grid-2" style="gap: 40px; align-items: start">
+        <SiteMap dealers={dealers} />
+        <ul class="dealer-list">
+          {dealers.map((d) => (
+            <li><a href={link(`/dealers/${d.slug}/`)}>
+              <span class="n">{d.bungalow}</span>
+              <span class="who"><b>{d.name}</b>{d.specialty && <span>{d.specialty}</span>}</span>
+              <span class="sq">{BUNGALOWS[d.bungalow]?.sqft} sq ft</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
