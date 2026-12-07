@@ -60,14 +60,14 @@ const contact = [
         <p class="caption" style="font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0">Bungalow {d.bungalow}, {settings.venue_name}, {settings.address_line1}, {settings.address_line2}.</p>
         <SiteMap active={d.bungalow} dealers={dealers} />
       </div>
-      {contact.length > 0 && (
-        <div class="stack" style="gap: 16px">
-          <h2 style="font-size: 38px">Contact</h2>
-          <dl class="contact">
-            {contact.map(([k, label, href]) => <><dt>{k}</dt><dd><a href={href}>{label}</a></dd></>)}
-          </dl>
-        </div>
-      )}
+      <div class="stack" style="gap: 16px">
+        <h2 style="font-size: 38px">Contact</h2>
+        {contact.length > 0
+          ? <dl class="contact">
+              {contact.map(([k, label, href]) => <><dt>{k}</dt><dd><a href={href}>{label}</a></dd></>)}
+            </dl>
+          : <p class="caption" style="font-size: 15px; line-height: 1.7; margin: 0">Contact details coming soon.</p>}
+      </div>
     </section>
 
     <section class="block stack" style="gap: 24px">
