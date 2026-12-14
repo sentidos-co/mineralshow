@@ -4,45 +4,51 @@
   "slides": [
     {
       "image": "/images/specimen-gold.jpg",
-      "title": "The specimens",
+      "title": "Native gold",
       "caption": "The finest material our dealers can assemble",
-      "focus": "center 40%"
-    },
-    {
-      "image": "/images/court-gate.jpg",
-      "title": "The court",
-      "caption": "The stone gate at 405 N. Granada Ave",
       "focus": "center"
     },
     {
       "image": "/images/specimen-01.jpg",
-      "title": "The color",
-      "caption": "Tourmaline (rubellite), one of the specimens on view",
-      "focus": "top"
-    },
-    {
-      "image": "/images/garden-lawn.jpg",
-      "title": "The garden",
-      "caption": "The central lawn, with its four-hole putting green",
+      "title": "Tourmaline",
+      "caption": "Variety rubellite",
       "focus": "center"
     },
     {
-      "image": "/images/postcard-1930s.jpg",
-      "title": "Since 1911",
-      "caption": "Hinchcliffe Court, Arizona’s first auto court",
+      "image": "/images/specimen-09.jpg",
+      "title": "Gold on quartz",
+      "caption": "",
+      "focus": "center"
+    },
+    {
+      "image": "/images/specimen-05.jpg",
+      "title": "Calcite on fluorite",
+      "caption": "",
+      "focus": "center"
+    },
+    {
+      "image": "/images/specimen-04.jpg",
+      "title": "Crystallized gold",
+      "caption": "",
       "focus": "center"
     }
   ],
   "quote": "A small and elite selection of some of the world’s top high-end mineral dealers.",
   "quote_source": "Ford Minerals, 2027 exhibitor",
   "specimens_heading": "A glimpse of what’s on view.",
-  "specimens_intro": "Native gold, tourmaline, sulfur and more: a preview of the kind of material the dealers bring to the cottages.",
+  "specimens_intro": "Native gold, sulfur, tourmaline and more: a preview of the kind of material the dealers bring to the cottages.",
   "specimens": [
+    {
+      "image": "/images/specimen-gold.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
     {
       "image": "/images/specimen-01.jpg",
       "name": "Tourmaline (rubellite)",
       "locality": "",
-      "featured": true
+      "featured": false
     },
     {
       "image": "/images/specimen-02.jpg",
@@ -60,13 +66,13 @@
       "image": "/images/specimen-04.jpg",
       "name": "Gold",
       "locality": "",
-      "featured": true
+      "featured": false
     },
     {
       "image": "/images/specimen-05.jpg",
       "name": "Calcite on fluorite",
       "locality": "",
-      "featured": true
+      "featured": false
     },
     {
       "image": "/images/specimen-06.jpg",
@@ -96,13 +102,13 @@
       "image": "/images/specimen-10.jpg",
       "name": "Gold",
       "locality": "",
-      "featured": false
+      "featured": true
     },
     {
       "image": "/images/specimen-11.jpg",
       "name": "Gold",
       "locality": "",
-      "featured": false
+      "featured": true
     },
     {
       "image": "/images/specimen-12.jpg",
@@ -150,7 +156,7 @@
       "image": "/images/specimen-19.jpg",
       "name": "Gold",
       "locality": "",
-      "featured": false
+      "featured": true
     },
     {
       "image": "/images/specimen-20.jpg",
@@ -227,6 +233,23 @@
   "history_image_caption": "Hinchcliffe Court, Tucson. Early postcard. [Credit needed]",
   "history_clipping": "/images/clipping-1925.jpg",
   "history_clipping_caption": "Progressive Arizona, October 1925. Courtesy Arizona Memory Project, Arizona State Archives.",
+  "history_photos": [
+    {
+      "image": "/images/court-gate.jpg",
+      "caption": "The stone gate on Granada Avenue today",
+      "alt": "Stone gate and cottages at Mineral Garden"
+    },
+    {
+      "image": "/images/garden-lawn.jpg",
+      "caption": "The central garden and putting green",
+      "alt": "Green lawn of the central garden"
+    },
+    {
+      "image": "/images/aerial.jpg",
+      "caption": "The ten cottages from above",
+      "alt": "Aerial view of the cottages around the garden"
+    }
+  ],
   "timeline": [
     {
       "year": "1911",

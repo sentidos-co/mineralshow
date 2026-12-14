@@ -112,7 +112,7 @@ content:
       - { name: intro, label: Introduction, type: text }
       - name: slides
         label: Carousel photos
-        description: The expanding photo cards near the top. Five works best; the first one opens by default.
+        description: The expanding specimen cards near the top. Five works best; the first one opens by default. Venue photos belong under History.
         type: object
         list: true
         fields:
@@ -157,6 +157,15 @@ content:
       - { name: history_image_caption, label: History photo caption, type: string }
       - { name: history_clipping, label: Small historic image, type: image }
       - { name: history_clipping_caption, label: Small historic image caption, type: string }
+      - name: history_photos
+        label: Venue photos (History section)
+        description: The row of photos of the court and garden today. Three works best.
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: caption, label: Caption, type: string }
+          - { name: alt, label: Description for screen readers, type: string }
       - name: timeline
         label: Timeline
         type: object

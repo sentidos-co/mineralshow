@@ -6,7 +6,8 @@ const { slides = [] } = Astro.props;
   <div class="cards" data-carousel>
     {slides.map((s, i) => (
       <button class:list={['card', { on: i === 0 }]} type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.title}>
-        <img src={asset(s.image)} alt="" style={`object-position:${s.focus || 'center'}`} loading={i === 0 ? 'eager' : 'lazy'} />
+        <img class="bg" src={asset(s.image)} alt="" aria-hidden="true" loading={i === 0 ? 'eager' : 'lazy'} />
+        <img class="fg" src={asset(s.image)} alt="" style={`object-position:${s.focus || 'center'}`} loading={i === 0 ? 'eager' : 'lazy'} />
         <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <span class="label"><strong>{s.title}</strong>{s.caption && <span>{s.caption}</span>}</span>
       </button>
