@@ -90,7 +90,7 @@ const paras = (t) => (t || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
         <div class="grid-3">
           {home.history_photos.map((p) => (
             <figure>
-              <img class="photo" src={asset(p.image)} alt={p.alt || ''} loading="lazy" />
+              <img class="photo square" src={asset(p.image)} alt={p.alt || ''} loading="lazy" />
               {p.caption && <figcaption class="caption">{p.caption}</figcaption>}
             </figure>
           ))}
