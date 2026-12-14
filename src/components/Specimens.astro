@@ -1,0 +1,107 @@
+---
+import { asset } from '../lib/site.js';
+const { heading, intro, specimens = [] } = Astro.props;
+const all = specimens.filter((s) => s && s.image);
+const label = (s) => [s.name, s.locality].filter(Boolean).join(' — ');
+// Up to 8 "featured" specimens show on the page; every specimen is in the viewer.
+const featuredIdx = all.map((s, i) => (s.featured ? i : -1)).filter((i) => i >= 0).slice(0, 8);
+const shown = featuredIdx.length ? featuredIdx : all.slice(0, 8).map((_, i) => i);
+---
+{all.length > 0 && (
+<section class="specimens" id="specimens" aria-labelledby="specimens-h">
+  <div class="wrap">
+    <div class="spec-head">
+      <div class="stack" style="gap: 16px">
+        <p class="eyebrow">The specimens</p>
+        <h2 id="specimens-h">{heading}</h2>
+      </div>
+      {intro && <p class="spec-intro">{intro}</p>}
+    </div>
+    <ul class="spec-grid">
+      {shown.map((i) => (
+        <li><button type="button" class="spec-tile" data-open={i} aria-label={`View ${label(all[i]) || 'specimen'} larger`}>
+          <img src={asset(all[i].image)} alt={label(all[i])} loading="lazy" />
+          {label(all[i]) && <span>{label(all[i])}</span>}
+        </button></li>
+      ))}
+    </ul>
+    {all.length > shown.length && (
+      <p style="margin: 32px 0 0; text-align: center">
+        <button type="button" class="btn spec-all" data-open={shown[0] ?? 0}>View all {all.length} specimens</button>
+      </p>
+    )}
+  </div>
+
+  <dialog class="viewer" aria-label="Specimen viewer">
+    <div class="viewer-top">
+      <span class="viewer-count" aria-live="polite"></span>
+      <button type="button" class="viewer-close" aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" class="viewer-nav prev" aria-label="Previous specimen">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <figure>
+        <img class="viewer-img" alt="" />
+        <figcaption class="viewer-cap"></figcaption>
+      </figure>
+      <button type="button" class="viewer-nav next" aria-label="Next specimen">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <ol class="viewer-strip">
+      {all.map((s, i) => (
+        <li><button type="button" data-go={i} aria-label={`Specimen ${i + 1}${label(s) ? ': ' + label(s) : ''}`}>
+          <img src={asset(s.image)} alt="" loading="lazy" />
+        </button></li>
+      ))}
+    </ol>
+    <script type="application/json" class="viewer-data" set:html={JSON.stringify(all.map((s) => ({ src: asset(s.image), cap: label(s) })))} />
+  </dialog>
+</section>
+)}
+
+<script>
+  document.querySelectorAll('.specimens').forEach((root) => {
+    const dlg = root.querySelector('dialog.viewer');
+    if (!dlg) return;
+    const items = JSON.parse(root.querySelector('.viewer-data').textContent || '[]');
+    const img = dlg.querySelector('.viewer-img');
+    const cap = dlg.querySelector('.viewer-cap');
+    const count = dlg.querySelector('.viewer-count');
+    const thumbs = Array.from(dlg.querySelectorAll('[data-go]'));
+    let i = 0;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      img.src = items[i].src;
+      img.alt = items[i].cap || 'Mineral specimen';
+      cap.textContent = items[i].cap || '';
+      count.textContent = `${i + 1} / ${items.length}`;
+      thumbs.forEach((t, j) => t.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    };
+    const open = (n) => { show(n); if (!dlg.open) dlg.showModal(); };
+    root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.open))));
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.go))));
+    dlg.querySelector('.prev').addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.next').addEventListener('click', () => show(i + 1));
+    dlg.querySelector('.viewer-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+    });
+    // Close when clicking the dark backdrop around the photo.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('viewer-stage')) dlg.close(); });
+    // Swipe on phones.
+    let x0 = null;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  });
+</script>

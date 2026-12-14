@@ -13,13 +13,14 @@ The website for the Mineral Garden Fine Mineral Show at 405 N. Granada Ave, Tucs
 3. Choose what to edit:
    - **Dealers:** one entry per bungalow (name, specialty, photos, text, contact links).
    - **Show details:** dates, hours, admission, address, contact.
-   - **Home page:** carousel photos, quote, About and History text, timeline.
+   - **Home page:** carousel photos, quote, specimen photos, About and History text, timeline.
 4. Click **Save**. The live site updates within about two minutes.
 
 Tips:
 - Leave a blank line between paragraphs in longer text boxes.
 - Empty fields are simply hidden on the site, so a dealer page can go live before every photo arrives.
 - To hide a dealer temporarily, untick **Show on the website**.
+- **Specimen photos:** tick **Show on the home page** for up to 8; every photo is in the full-screen viewer either way. Add the mineral and locality so visitors see a caption.
 
 ## One-time setup (admin)
 

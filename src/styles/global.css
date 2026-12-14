@@ -133,3 +133,42 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .site-nav { gap: 18px; }
   section.block { padding: 56px 0; }
 }
+
+/* Specimens band */
+.specimens { background: #0D100F; color: #F2EFE8; padding: 88px 0; margin-top: 0; }
+.specimens .eyebrow { color: #D9B56A; }
+.specimens h2 { color: #F7F4EE; }
+.spec-head { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+.spec-intro { margin: 0; max-width: 440px; font-size: 15px; line-height: 1.7; color: #BDB8AD; }
+.spec-grid { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 16px; }
+.spec-grid li { break-inside: avoid; margin-bottom: 16px; }
+.spec-tile { display: block; width: 100%; padding: 0; border: 0; background: #000; border-radius: 16px; overflow: hidden; cursor: zoom-in; position: relative; }
+.spec-tile img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.spec-tile:hover img { transform: scale(1.04); }
+.spec-tile span { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #F2EFE8; font-size: 12px; font-weight: 500; }
+.btn.spec-all { color: #F2EFE8; border-color: #6E6A62; background: transparent; font-family: var(--sans); cursor: pointer; }
+.btn.spec-all:hover { border-color: #D9B56A; color: #fff; }
+.specimens a:focus-visible, .specimens button:focus-visible { outline-color: #D9B56A; }
+
+/* Full-screen viewer */
+dialog.viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #050606; color: #F2EFE8; font-family: var(--sans); }
+dialog.viewer[open] { display: flex; flex-direction: column; }
+dialog.viewer::backdrop { background: #050606; }
+.viewer-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-size: 13px; color: #BDB8AD; }
+.viewer-close, .viewer-nav { background: transparent; border: 0; color: #F2EFE8; cursor: pointer; width: 48px; height: 48px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+.viewer-close:hover, .viewer-nav:hover { background: rgba(255,255,255,.08); }
+.viewer-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
+.viewer-stage figure { flex: 1 1 auto; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.viewer-img { max-width: 100%; max-height: calc(100% - 40px); object-fit: contain; }
+.viewer-cap { font-size: 14px; color: #D8D3C8; min-height: 20px; }
+.viewer-strip { list-style: none; margin: 0; padding: 12px 20px 20px; display: flex; gap: 8px; overflow-x: auto; }
+.viewer-strip button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: #000; cursor: pointer; width: 64px; height: 64px; overflow: hidden; opacity: .55; }
+.viewer-strip button[aria-current="true"] { border-color: #D9B56A; opacity: 1; }
+.viewer-strip img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .spec-grid { columns: 2; column-gap: 10px; }
+  .spec-grid li { margin-bottom: 10px; }
+  .specimens { padding: 64px 0; }
+  .viewer-nav { display: none; }
+}

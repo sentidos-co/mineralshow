@@ -2,21 +2,224 @@
   "eyebrow": "Jan 27 – Feb 13, 2027 · Tucson Fine Mineral District",
   "intro": "Ten century-old Craftsman cottages. Ten of the world's finest mineral dealers. One garden, at the historic Hinchcliffe Court.",
   "slides": [
-    { "image": "/images/specimen-gold.jpg", "title": "The specimens", "caption": "The finest material our dealers can assemble", "focus": "center 40%" },
-    { "image": "/images/court-gate.jpg", "title": "The court", "caption": "The stone gate at 405 N. Granada Ave", "focus": "center" },
-    { "image": "/images/garden-lawn.jpg", "title": "The garden", "caption": "The central lawn, with its four-hole putting green", "focus": "center" },
-    { "image": "/images/aerial.jpg", "title": "From above", "caption": "Ten cottages in a horseshoe around the garden", "focus": "center 40%" },
-    { "image": "/images/postcard-1930s.jpg", "title": "Since 1911", "caption": "Hinchcliffe Court, Arizona’s first auto court", "focus": "center" }
+    {
+      "image": "/images/specimen-gold.jpg",
+      "title": "The specimens",
+      "caption": "The finest material our dealers can assemble",
+      "focus": "center 40%"
+    },
+    {
+      "image": "/images/court-gate.jpg",
+      "title": "The court",
+      "caption": "The stone gate at 405 N. Granada Ave",
+      "focus": "center"
+    },
+    {
+      "image": "/images/specimen-01.jpg",
+      "title": "The color",
+      "caption": "Tourmaline (rubellite), one of the specimens on view",
+      "focus": "top"
+    },
+    {
+      "image": "/images/garden-lawn.jpg",
+      "title": "The garden",
+      "caption": "The central lawn, with its four-hole putting green",
+      "focus": "center"
+    },
+    {
+      "image": "/images/postcard-1930s.jpg",
+      "title": "Since 1911",
+      "caption": "Hinchcliffe Court, Arizona’s first auto court",
+      "focus": "center"
+    }
   ],
   "quote": "A small and elite selection of some of the world’s top high-end mineral dealers.",
   "quote_source": "Ford Minerals, 2027 exhibitor",
+  "specimens_heading": "A glimpse of what’s on view.",
+  "specimens_intro": "Native gold, tourmaline, sulfur and more: a preview of the kind of material the dealers bring to the cottages.",
+  "specimens": [
+    {
+      "image": "/images/specimen-01.jpg",
+      "name": "Tourmaline (rubellite)",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-02.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-03.jpg",
+      "name": "Sulfur",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-04.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-05.jpg",
+      "name": "Calcite on fluorite",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-06.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-07.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-08.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": true
+    },
+    {
+      "image": "/images/specimen-09.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-10.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-11.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-12.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-13.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-14.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-15.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-16.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-17.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-18.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-19.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-20.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-21.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-22.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-23.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-24.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-25.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-26.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    },
+    {
+      "image": "/images/specimen-27.jpg",
+      "name": "Gold",
+      "locality": "",
+      "featured": false
+    }
+  ],
   "about_heading": "Ten bungalows. Ten dealers.",
   "about_text": "Each cottage becomes a private showroom, filled with the kind of specimens more often seen in museums than at trade shows. Between visits, stay a while in the garden: the food court serves complimentary drinks and finger food all day, and a four-hole putting green sits on the lawn.\n\nMineral Garden is in the heart of the Tucson Fine Mineral District, a short walk from the Tucson Fine Mineral Gallery, the Granada Gallery and the Granada Mineral Showcase.",
   "in_the_garden": "Complimentary drinks and finger food · putting green",
   "about_photos": [
-    { "image": "/images/showroom.jpg", "caption": "Inside a cottage, 2026 preview season", "alt": "Visitors seated in a cottage showroom" },
-    { "image": "/images/preview-evening.jpg", "caption": "Preview evening in the garden, February 2026", "alt": "Guests gathered on the garden lawn under a banner" },
-    { "image": "/images/dealers-porch.jpg", "caption": "Dealers on a bungalow porch", "alt": "Dealers standing on a bungalow porch" }
+    {
+      "image": "/images/showroom.jpg",
+      "caption": "Inside a cottage, 2026 preview season",
+      "alt": "Visitors seated in a cottage showroom"
+    },
+    {
+      "image": "/images/preview-evening.jpg",
+      "caption": "Preview evening in the garden, February 2026",
+      "alt": "Guests gathered on the garden lawn under a banner"
+    },
+    {
+      "image": "/images/dealers-porch.jpg",
+      "caption": "Dealers on a bungalow porch",
+      "alt": "Dealers standing on a bungalow porch"
+    }
   ],
   "history_heading": "Arizona’s first auto court, 1911.",
   "history_text": "Telephone executive Charles W. Hinchcliffe built ten small Craftsman cottages at 405 Granada, set in a horseshoe around a shared court. Architectural historians describe it as Arizona’s first resort for travelers arriving by automobile.\n\nThe court stands in El Presidio, Tucson’s oldest neighborhood, and is a contributing property to the El Presidio Historic District.",
@@ -25,14 +228,38 @@
   "history_clipping": "/images/clipping-1925.jpg",
   "history_clipping_caption": "Progressive Arizona, October 1925. Courtesy Arizona Memory Project, Arizona State Archives.",
   "timeline": [
-    { "year": "1911", "text": "Charles W. Hinchcliffe builds ten Craftsman cottages around a shared court." },
-    { "year": "1930s", "text": "The court runs as a motor inn for travelers exploring the Southwest." },
-    { "year": "1976", "text": "El Presidio Historic District is listed on the National Register." },
-    { "year": "1997", "text": "The cottages go through a certified rehabilitation." },
-    { "year": "2015", "text": "New owners restore the “storybook village” and its gardens." },
-    { "year": "2025", "text": "A mineral collector and show promoter renames it Mineral Garden." },
-    { "year": "2026", "text": "A preview evening fills the garden ahead of the opening." },
-    { "year": "2027", "text": "The first Mineral Garden Fine Mineral Show opens January 27." }
+    {
+      "year": "1911",
+      "text": "Charles W. Hinchcliffe builds ten Craftsman cottages around a shared court."
+    },
+    {
+      "year": "1930s",
+      "text": "The court runs as a motor inn for travelers exploring the Southwest."
+    },
+    {
+      "year": "1976",
+      "text": "El Presidio Historic District is listed on the National Register."
+    },
+    {
+      "year": "1997",
+      "text": "The cottages go through a certified rehabilitation."
+    },
+    {
+      "year": "2015",
+      "text": "New owners restore the “storybook village” and its gardens."
+    },
+    {
+      "year": "2025",
+      "text": "A mineral collector and show promoter renames it Mineral Garden."
+    },
+    {
+      "year": "2026",
+      "text": "A preview evening fills the garden ahead of the opening."
+    },
+    {
+      "year": "2027",
+      "text": "The first Mineral Garden Fine Mineral Show opens January 27."
+    }
   ],
   "exhibitors_heading": "One dealer per bungalow."
 }

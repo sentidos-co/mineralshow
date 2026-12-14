@@ -128,6 +128,18 @@ content:
               values: [center, top, bottom, "center 40%", left, right]
       - { name: quote, label: Quote, type: text }
       - { name: quote_source, label: Quote source, type: string }
+      - { name: specimens_heading, label: Specimens heading, type: string }
+      - { name: specimens_intro, label: Specimens introduction, type: text }
+      - name: specimens
+        label: Specimen photos
+        description: Up to 8 photos marked "Show on the home page" appear in the dark Specimens section; every photo here is in the full-screen viewer. Drag to reorder.
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: name, label: Mineral, description: 'For example: Gold, or Tourmaline (rubellite)', type: string }
+          - { name: locality, label: Locality, description: 'For example: Eagles Nest Mine, California', type: string }
+          - { name: featured, label: Show on the home page, type: boolean, default: false }
       - { name: about_heading, label: About heading, type: string }
       - { name: about_text, label: About text, description: Leave a blank line between paragraphs., type: text }
       - { name: in_the_garden, label: In the garden (fact box), type: string }
